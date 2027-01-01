@@ -38,8 +38,9 @@ monitor:
   worlds: []
   max-logs-per-minute: 180
 
-# Temporary containment only: cancels pickup in a small verified area.
-# It also affects legitimate items in that area. Does not remove items or fix the cause.
+# Temporary containment only: mark watched items spawning in a small verified area,
+# then block pickup of those exact entity UUIDs even after they fall.
+# Legitimate items spawned in that area can also be blocked; does not fix the cause.
 quarantine:
   enabled: false
   acknowledge-risk: false
