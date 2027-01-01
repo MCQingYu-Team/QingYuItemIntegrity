@@ -88,6 +88,20 @@ public final class QingYuItemIntegrity extends JavaPlugin implements Listener, C
             + " world=" + l.getWorld().getName() + " xyz=" + l.getBlockX() + "," + l.getBlockY() + "," + l.getBlockZ();
     }
 
+    private String spawnCallers() {
+        StringBuilder out = new StringBuilder();
+        int captured = 0;
+        for (StackTraceElement frame : Thread.currentThread().getStackTrace()) {
+            String name = frame.getClassName();
+            if (name.startsWith("java.") || name.startsWith("jdk.") || name.startsWith("sun.")
+                || name.startsWith("cn.aqcraft.itemintegrity.")) continue;
+            if (out.length() > 0) out.append(" <- ");
+            out.append(frame.getClassName()).append('.').append(frame.getMethodName());
+            if (++captured >= 18) break;
+        }
+        return out.toString();
+    }
+
     @EventHandler(priority=EventPriority.MONITOR, ignoreCancelled=true)
     public void onSpawn(ItemSpawnEvent e) {
         Item item = e.getEntity();
@@ -96,6 +110,7 @@ public final class QingYuItemIntegrity extends JavaPlugin implements Listener, C
             && inside(item.getLocation(), current) && !knownOrigins.containsKey(item.getUniqueId())) {
             knownOrigins.put(item.getUniqueId(), "QUARANTINED_SPAWN");
             evidence("QUARANTINED_SPAWN " + detail(item));
+            evidence("ORIGIN_STACK " + detail(item) + " callers=" + spawnCallers());
         }
         if (watched(item)) evidence("SPAWN " + detail(item) + " source="
             + knownOrigins.getOrDefault(item.getUniqueId(), "UNDETERMINED"));
