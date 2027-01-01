@@ -1,0 +1,27 @@
+# Observe-only by default: no items are removed or blocked.
+monitor:
+  enabled: true
+  materials:
+    - NETHERITE_SWORD
+    - DIAMOND_SWORD
+    - NETHERITE_AXE
+    - DIAMOND_AXE
+    - NETHERITE_PICKAXE
+    - DIAMOND_PICKAXE
+  # Empty means all worlds. Logs contain location, item type, item UUID, and pickup UUID only.
+  worlds: []
+  max-logs-per-minute: 180
+
+# Temporary containment only: cancels pickup in a small verified area.
+# It also affects legitimate items in that area. Does not remove items or fix the cause.
+quarantine:
+  enabled: false
+  acknowledge-risk: false
+  world: ''
+  min-x: 0
+  min-y: 0
+  min-z: 0
+  max-x: -1
+  max-y: -1
+  max-z: -1
+  materials: []

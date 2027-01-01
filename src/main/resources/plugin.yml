@@ -1,0 +1,14 @@
+name: QingYuItemIntegrity
+version: 0.1.0
+main: cn.aqcraft.itemintegrity.QingYuItemIntegrity
+api-version: '26.2'
+author: QingYu Team
+description: Evidence-first item spawn and pickup monitoring; optional narrow suppression.
+commands:
+  qyitem:
+    description: Display monitoring status or reload config
+    usage: /qyitem <status|reload>
+    permission: qyitem.admin
+permissions:
+  qyitem.admin:
+    default: op
