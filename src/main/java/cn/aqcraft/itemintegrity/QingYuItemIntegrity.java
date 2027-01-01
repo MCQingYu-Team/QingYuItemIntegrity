@@ -91,7 +91,14 @@ public final class QingYuItemIntegrity extends JavaPlugin implements Listener, C
     @EventHandler(priority=EventPriority.MONITOR, ignoreCancelled=true)
     public void onSpawn(ItemSpawnEvent e) {
         Item item = e.getEntity();
-        if (watched(item)) evidence("SPAWN " + detail(item) + " source=UNDETERMINED");
+        Settings current = settings;
+        if (current.quarantine && current.quarantined.contains(item.getItemStack().getType())
+            && inside(item.getLocation(), current) && !knownOrigins.containsKey(item.getUniqueId())) {
+            knownOrigins.put(item.getUniqueId(), "QUARANTINED_SPAWN");
+            evidence("QUARANTINED_SPAWN " + detail(item));
+        }
+        if (watched(item)) evidence("SPAWN " + detail(item) + " source="
+            + knownOrigins.getOrDefault(item.getUniqueId(), "UNDETERMINED"));
     }
 
     @EventHandler(priority=EventPriority.MONITOR, ignoreCancelled=true)
@@ -118,7 +125,7 @@ public final class QingYuItemIntegrity extends JavaPlugin implements Listener, C
         if (!(e.getEntity() instanceof Player player)) return;
         Item item = e.getItem();
         Settings s = settings;
-        boolean scoped = s.quarantine && s.quarantined.contains(item.getItemStack().getType()) && inside(item.getLocation(), s);
+        boolean scoped = s.quarantine && "QUARANTINED_SPAWN".equals(knownOrigins.get(item.getUniqueId()));
         if (scoped) e.setCancelled(true); // No item deletion or rollback.
         if (watched(item) || scoped) evidence((scoped ? "PICKUP_BLOCKED " : "PICKUP ") + detail(item)
             + " player=" + player.getUniqueId() + " source=" + knownOrigins.getOrDefault(item.getUniqueId(), "UNDETERMINED"));
