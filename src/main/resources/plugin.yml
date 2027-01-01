@@ -2,6 +2,7 @@ name: QingYuItemIntegrity
 version: 0.1.0
 main: cn.aqcraft.itemintegrity.QingYuItemIntegrity
 api-version: '26.2'
+folia-supported: true
 author: QingYu Team
 description: Evidence-first item spawn and pickup monitoring; optional narrow suppression.
 commands:
